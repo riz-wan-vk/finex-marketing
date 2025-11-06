@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finex Marketing — Where Impact Meets Elegance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <style>
+        /* Base Reset & Variables */
+        :root {
+            /* Colors */
+            --color-primary: #000000;
+            --color-accent: #007aff; /* Apple Blue */
+            --color-light: #ffffff;
+            --color-gray-light: #f8f8f8;
+            --color-gray-medium: #666666;
+            --color-gray-dark: #333333;
+            --color-gradient-start: #667eea; /* Soft Purple-Blue */
+            --color-gradient-end: #764ba2; /* Deeper Purple */
+
+            /* Spacing */
+            --spacing-large: 8rem;
+            --spacing-medium: 4rem;
+
+            /* Effects */
+            --transition-duration: 0.4s;
+            --transition-timing: cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.08);
+            --shadow-lift: 0 20px 60px rgba(0, 0, 0, 0.15);
+            --blur-amount: 20px;
+
+            /* Typography */
+            --font-display: 'Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        /* Core Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-display);
+            font-weight: 300;
+            line-height: 1.6;
+            color: var(--color-primary);
+            background: var(--color-light);
+            overflow-x: hidden;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--color-accent);
+            transition: color var(--transition-duration) var(--transition-timing);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Loading Screen - Simplified */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--color-light);
+            z-index: 10000;
+            display: grid;
+            place-items: center;
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.6s ease-out, visibility 0.6s ease-out;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loader-logo {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            animation: fadePulse 1.5s ease-in-out infinite alternate; /* Use alternate for a cleaner loop */
+        }
+
+        @keyframes fadePulse {
+            from { opacity: 0.3; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 2rem 0;
+            transition: all var(--transition-duration) var(--transition-timing);
+            mix-blend-mode: difference;
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: saturate(180%) blur(var(--blur-amount));
+            padding: 1rem 0;
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+            mix-blend-mode: normal;
+        }
+
+        .nav-container {
+            max-width: 90%;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--color-light);
+            transition: color var(--transition-duration) ease;
+        }
+
+        nav.scrolled .logo {
+            color: var(--color-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            color: var(--color-light);
+            font-size: 0.95rem;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav.scrolled .nav-links a {
+            color: var(--color-primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: currentColor;
+            transition: width 0.3s var(--transition-timing);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Mobile Menu Button - Initial State */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            z-index: 10;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 2px; /* Increased thickness for better visibility */
+            background: var(--color-light);
+            margin: 5px 0; /* Adjusted margin */
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled .menu-toggle span {
+            background: var(--color-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            min-height: 700px;
+            display: grid; /* Use grid for centering */
+            place-items: center;
+            overflow: hidden;
+            background: var(--color-primary);
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* Use a consistent background style for simplicity and performance */
+        .hero-bg-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--color-gradient-start) 0%, var(--color-gradient-end) 100%);
+            filter: brightness(0.4);
+        }
+
+        .hero-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg,
+                rgba(0, 122, 255, 0.3) 0%,
+                transparent 50%,
+                rgba(0, 0, 0, 0.5) 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            color: var(--color-light);
+            max-width: 1200px;
+            padding: 0 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: heroFadeIn 1.2s ease forwards 0.3s;
+        }
+
+        /* Refactored animation to a single class for cleaner JavaScript/Observer logic */
+        .anim-fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .anim-fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        @keyframes heroFadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 7vw, 6rem);
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -0.04em;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: titleReveal 1.5s ease forwards 0.5s;
+        }
+
+        @keyframes titleReveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            font-weight: 300;
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: subtitleReveal 1.5s ease forwards 0.7s;
+        }
+
+        @keyframes subtitleReveal {
+            to { opacity: 0.9; transform: translateY(0); }
+        }
+
+        .hero-cta {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: var(--color-light);
+            color: var(--color-primary);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border-radius: 50px;
+            transition: all var(--transition-duration) var(--transition-timing);
+            opacity: 0;
+            animation: ctaReveal 1.5s ease forwards 0.9s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .hero-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--color-accent);
+            transition: left var(--transition-duration) ease;
+            z-index: -1;
+        }
+
+        .hero-cta:hover {
+            color: var(--color-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-cta:hover::before {
+            left: 0;
+        }
+
+        @keyframes ctaReveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: scrollBounce 2s ease-in-out infinite;
+            z-index: 3;
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--color-light);
+            opacity: 0.6;
+            display: block; /* Fixes potential inline element spacing issue */
+        }
+
+        @keyframes scrollBounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Section Components */
+        .section-padding {
+            padding: var(--spacing-large) 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--spacing-medium);
+        }
+
+        .section-label {
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--color-gray-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Adjusted minmax for better flow */
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(var(--blur-amount));
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            transition: all var(--transition-duration) var(--transition-timing), box-shadow 0.4s ease;
+            transform-style: preserve-3d; /* For the 3D tilt effect */
+            z-index: 1; /* For stacking context and tilt effect */
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-accent), #00d4ff);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02); /* Added slight scale for visual punch */
+            box-shadow: var(--shadow-lift);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--color-accent), #00d4ff);
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: grid;
+            place-items: center;
+            font-size: 1.5rem;
+            color: var(--color-light); /* Ensure icon color is white for contrast */
+            box-shadow: 0 5px 20px rgba(0, 122, 255, 0.4);
+        }
+
+        .service-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .service-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--color-gray-medium);
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            background: var(--color-light);
+            position: relative;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); /* Adjusted minmax */
+            gap: 2rem;
+            margin-top: var(--spacing-medium);
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            height: 500px;
+            cursor: pointer;
+            box-shadow: var(--shadow-soft);
+            transition: box-shadow 0.4s ease;
+        }
+
+        .portfolio-item:hover {
+            box-shadow: var(--shadow-lift);
+        }
+
+        .portfolio-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--transition-timing);
+            /* Initial state for hover effect */
+            transform: scale(1.05); 
+        }
+
+        .portfolio-item:hover .portfolio-image {
+            transform: scale(1.15); /* Increased scale on hover */
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom,
+                transparent 0%,
+                rgba(0, 0, 0, 0.9) 100%); /* Stronger gradient for text contrast */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2.5rem;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-title {
+            color: var(--color-light);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+        }
+
+        .portfolio-description {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            transform: translateY(20px);
+            transition: transform 0.4s ease 0.1s;
+        }
+
+        .portfolio-item:hover .portfolio-title,
+        .portfolio-item:hover .portfolio-description {
+            transform: translateY(0);
+        }
+
+        /* About Section */
+        .about {
+            background: var(--color-gray-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            /* Inlining the SVG data is good, ensure it's minified */
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 800"><path fill="%23007aff" fill-opacity="0.3" d="M0,256L60,261.3C120,267,240,277,360,272C480,267,600,245,720,224C840,203,960,181,1080,192C1200,203,1320,245,1380,266.7L1440,288L1440,800L1380,800C1320,800,1200,800,1080,800C960,800,840,800,720,800C600,800,480,800,360,800C240,800,120,800,60,800L0,800Z"></path></svg>') no-repeat center;
+            background-size: cover;
+        }
+
+        .about-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: var(--color-gray-dark);
+            font-weight: 300;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--color-primary);
+            color: var(--color-light);
+        }
+
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 2rem;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: var(--spacing-medium);
+        }
+
+        .contact-label {
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            opacity: 0.6;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-value {
+            font-size: 1.2rem;
+            font-weight: 400;
+        }
+
+        .contact-value a {
+            color: var(--color-light);
+        }
+
+        .contact-value a:hover {
+            opacity: 0.7;
+        }
+
+        .contact-cta {
+            /* Styles inherited from .hero-cta but with white background and black text on hover */
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: var(--color-light);
+            color: var(--color-primary);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border-radius: 50px;
+            transition: all var(--transition-duration) var(--transition-timing);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .contact-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--color-accent);
+            transition: left var(--transition-duration) ease;
+            z-index: -1;
+        }
+
+        .contact-cta:hover {
+            color: var(--color-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-cta:hover::before {
+            left: 0;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 0;
+            background: #0a0a0a;
+            color: var(--color-light);
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--color-light);
+            opacity: 0.6;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .footer-copyright {
+            opacity: 0.4;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            :root {
+                --spacing-large: 6rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --spacing-large: 5rem;
+                --spacing-medium: 3rem;
+            }
+
+            .nav-links {
+                /* New Mobile Menu Styling (Overlay) */
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100%;
+                width: 70%;
+                max-width: 300px;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                background: var(--color-primary);
+                transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+                box-shadow: -5px 0 20px rgba(0, 0, 0, 0.5);
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links a {
+                font-size: 1.5rem;
+                padding: 1rem 0;
+                color: var(--color-light) !important;
+            }
+            
+            /* Remove mix-blend-mode for mobile menu open to ensure visibility */
+            nav.scrolled.menu-open {
+                mix-blend-mode: normal;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+            
+            /* Menu Toggle 'X' Animation */
+            .menu-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+            .menu-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -5px);
+            }
+
+            .hero-content {
+                max-width: 90%;
+            }
+
+            .services-grid,
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-item {
+                height: 350px;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* Utility for Animation */
+        .section-header, .service-card, .portfolio-item, .about-title, .about-text, .contact-title, .contact-info, .contact-cta {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .section-header.visible, .service-card.visible, .portfolio-item.visible, .about-title.visible, .about-text.visible, .contact-title.visible, .contact-info.visible, .contact-cta.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">FINEX</div>
+        </div>
+    </div>
+
+    <nav id="navbar" role="navigation" aria-label="Main Navigation">
+        <div class="nav-container">
+            <a href="#home" class="logo">FINEX</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-background">
+            <div class="hero-bg-fill" aria-hidden="true"></div>
+            <div class="hero-gradient" aria-hidden="true"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">Finex Marketing —<br>Where Impact Meets Elegance.</h1>
+            <p class="hero-subtitle">We craft digital experiences that resonate, convert and last.</p>
+            <a href="#contact" class="hero-cta">Discuss Your Project</a>
+        </div>
+        <a href="#services" class="scroll-indicator" aria-label="Scroll down to services section">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 5V19M12 19L5 12M12 19L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </a>
+    </section>
+
+    <section class="services section-padding" id="services">
+        <div class="container">
+            <div class="section-header anim-fade-up">
+                <div class="section-label">What We Do</div>
+                <h2 class="section-title">Services That Transform</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card tilt anim-fade-up">
+                    <div class="service-icon" aria-hidden="true">🎯</div>
+                    <h3 class="service-title">Brand Strategy</h3>
+                    <p class="service-description">Building identity, narrative and meaning for brands that dare.</p>
+                </div>
+                <div class="service-card tilt anim-fade-up">
+                    <div class="service-icon" aria-hidden="true">📈</div>
+                    <h3 class="service-title">Performance Marketing</h3>
+                    <p class="service-description">Precision-led campaigns that deliver ROI and scale.</p>
+                </div>
+                <div class="service-card tilt anim-fade-up">
+                    <div class="service-icon" aria-hidden="true">✨</div>
+                    <h3 class="service-title">Creative Design</h3>
+                    <p class="service-description">Visual stories that capture attention and drive action.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio section-padding" id="portfolio">
+        <div class="container">
+            <div class="section-header anim-fade-up">
+                <div class="section-label">Our Work</div>
+                <h2 class="section-title">Impact in Action</h2>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item anim-fade-up" data-delay="100">
+                    <img src="https://images.unsplash.com/photo-1620712943719-2b8d1d2b8c3d?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Nova Launch Campaign visuals" class="portfolio-image">
+                    <div class="portfolio-overlay">
+                        <h3 class="portfolio-title">Nova Launch Campaign</h3>
+                        <p class="portfolio-description">Full-funnel creative + media strategy for a global tech brand.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item anim-fade-up" data-delay="200">
+                    <img src="https://images.unsplash.com/photo-1544006659-f0b21884aa43?q=80&w=1949&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="PulseX Fitness Branding imagery" class="portfolio-image">
+                    <div class="portfolio-overlay">
+                        <h3 class="portfolio-title">PulseX Fitness Branding</h3>
+                        <p class="portfolio-description">Branding and launch campaign that generated 1M+ impressions organically.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item anim-fade-up" data-delay="300">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4630ee74c207?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Aether Wearables Identity showcase" class="portfolio-image">
+                    <div class="portfolio-overlay">
+                        <h3 class="portfolio-title">Aether Wearables Identity</h3>
+                        <p class="portfolio-description">Luxury wearable tech brand identity and digital rollout.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about section-padding" id="about">
+        <div class="about-background" aria-hidden="true"></div>
+        <div class="about-content">
+            <h2 class="about-title anim-fade-up">We Believe in the Power of Precision</h2>
+            <p class="about-text anim-fade-up">
+                Every pixel, every word, every interaction is crafted with intention.
+                We don't just create campaigns — we engineer experiences that move people,
+                build brands that matter, and deliver results that last.
+                This is marketing elevated to an art form.
+            </p>
+        </div>
+    </section>
+
+    <section class="contact section-padding" id="contact">
+        <div class="contact-content">
+            <h2 class="contact-title anim-fade-up">Let's create something iconic.</h2>
+            <div class="contact-info anim-fade-up">
+                <div class="contact-item">
+                    <div class="contact-label">Email</div>
+                    <div class="contact-value">
+                        <a href="mailto:hello@finexmarketing.com">hello@finexmarketing.com</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">Phone</div>
+                    <div class="contact-value">
+                        <a href="tel:+15552345678">+1 (555) 234-5678</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">Location</div>
+                    <div class="contact-value">Los Angeles, CA</div>
+                </div>
+            </div>
+            <a href="mailto:hello@finexmarketing.com" class="contact-cta anim-fade-up">Start a Conversation</a>
+        </div>
+    </section>
+
+    <footer role="contentinfo">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#" aria-label="Visit Finex Marketing on Instagram">Instagram</a>
+                <a href="#" aria-label="Visit Finex Marketing on LinkedIn">LinkedIn</a>
+                <a href="#" aria-label="Visit Finex Marketing on Twitter">Twitter</a>
+                <a href="#" aria-label="Visit Finex Marketing on Dribbble">Dribbble</a>
+            </div>
+            <div class="footer-copyright">
+                © 2025 Finex Marketing. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loader = document.getElementById('loader');
+            const navbar = document.getElementById('navbar');
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+            const navLinkAnchors = document.querySelectorAll('.nav-link');
+            const animatedElements = document.querySelectorAll('.anim-fade-up');
+            const tiltElements = document.querySelectorAll('.service-card.tilt');
+
+            // 1. Remove loader after page loads
+            const hideLoader = () => {
+                // Ensure a minimum display time for the animation
+                setTimeout(() => {
+                    loader.classList.add('hidden');
+                }, 500);
+            };
+            // Use requestAnimationFrame for a smoother initial state change if needed, but simple timeout is often fine for a loader
+            window.addEventListener('load', hideLoader);
+            // Fallback for fast loading pages (or pages with few assets)
+            setTimeout(hideLoader, 3000); 
+
+            // 2. Sticky navigation on scroll
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 100) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // 3. Smooth scroll and mobile menu close
+            const smoothScroll = (e) => {
+                e.preventDefault();
+                const targetId = e.currentTarget.getAttribute('href');
+                const target = document.querySelector(targetId);
+
+                if (target) {
+                    // Close mobile menu on link click
+                    navLinks.classList.remove('active');
+                    menuToggle.classList.remove('active');
+                    navbar.classList.remove('menu-open');
+                    
+                    const offset = 80;
+                    const targetPosition = target.offsetTop - offset;
+
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            };
+            
+            navLinkAnchors.forEach(anchor => anchor.addEventListener('click', smoothScroll));
+
+            // 4. Intersection Observer for animations
+            const observerOptions = {
+                rootMargin: '0px 0px -100px 0px', // Start animation when 100px from bottom of viewport
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = entry.target;
+                        const delay = parseInt(target.getAttribute('data-delay')) || 0;
+                        
+                        setTimeout(() => {
+                            target.classList.add('visible');
+                            observer.unobserve(target); // Stop observing once visible
+                        }, delay);
+                    }
+                });
+            }, observerOptions);
+
+            animatedElements.forEach(el => observer.observe(el));
+
+
+            // 5. 3D Tilt effect on service cards - Simplified
+            tiltElements.forEach(element => {
+                element.addEventListener('mousemove', function(e) {
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    // Reduced rotation factor
+                    const rotateX = (centerY - y) / 20; 
+                    const rotateY = (x - centerX) / 20;
+                    
+                    this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02) translateZ(20px)`;
+                });
+                
+                element.addEventListener('mouseleave', function() {
+                    this.style.transition = 'transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                    this.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
+                });
+                
+                element.addEventListener('mouseenter', function() {
+                    // Reset transition on mouse enter for immediate response
+                    this.style.transition = 'transform 0.1s linear';
+                });
+            });
+
+            // 6. Mobile menu toggle
+            menuToggle.addEventListener('click', () => {
+                const isMenuOpen = navLinks.classList.toggle('active');
+                menuToggle.classList.toggle('active');
+                navbar.classList.toggle('menu-open', isMenuOpen);
+            });
+
+            // 7. Portfolio image parallax on hover
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+            
+            portfolioItems.forEach(item => {
+                const image = item.querySelector('.portfolio-image');
+                
+                item.addEventListener('mousemove', (e) => {
+                    const rect = item.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width;
+                    const y = (e.clientY - rect.top) / rect.height;
+                    
+                    // Reduced movement for subtlety
+                    const moveX = (x - 0.5) * 10;
+                    const moveY = (y - 0.5) * 10;
+                    
+                    image.style.transform = `scale(1.15) translate(${moveX}px, ${moveY}px)`;
+                });
+                
+                item.addEventListener('mouseleave', () => {
+                    // Re-introduced the image rotation for elegance
+                    image.style.transform = 'scale(1.05)'; 
+                });
+            });
+
+            // Removed: Parallax effect on scroll (Performance concern, and already a transform on the section).
+            // Removed: Dynamic gradient animation (Unnecessary use of setInterval/CPU cycles for a subtle effect).
+            // Removed: Smooth fade for hero content (Can be purely CSS/Intersection Observer based for efficiency).
+        });
+    </script>
+</body>
+</html>
